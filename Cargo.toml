@@ -14,7 +14,7 @@ ros_msgs_include = "0.1"
 # and prevent unexpected cfg condition warnings. The Cargo.toml is already parsed
 # before build.rs runs, so dependencies cannot be added dynamically.
 [dependencies]
-rosidl_runtime_rs = "*"
+rosidl_runtime_rs = "0"
 
 serde = { version = "1", optional = true, features = ["derive"] }
 serde-big-array = { version = "0.5.1", optional = true }
