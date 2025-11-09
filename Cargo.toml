@@ -1,0 +1,23 @@
+[package]
+name = "sam_test_msgs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sam Privett <sam@privett.dev>"]
+description = "Example usage of the `ros_msgs_include` crate"
+license = "Apache-2.0"
+repository = "https://github.com/maspe36/sam_test_msgs"
+
+[build-dependencies]
+ros_msgs_include = "0.1"
+
+# Note: These dependencies are required to match the generated crate's dependencies
+# and prevent unexpected cfg condition warnings. The Cargo.toml is already parsed
+# before build.rs runs, so dependencies cannot be added dynamically.
+[dependencies]
+rosidl_runtime_rs = "*"
+
+serde = { version = "1", optional = true, features = ["derive"] }
+serde-big-array = { version = "0.5.1", optional = true }
+
+[features]
+serde = ['dep:serde', 'dep:serde-big-array', 'rosidl_runtime_rs/serde']
